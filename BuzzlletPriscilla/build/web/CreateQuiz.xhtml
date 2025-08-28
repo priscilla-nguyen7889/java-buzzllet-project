@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+    <h:head>
+        <title>Buzzlet - Buzzfeed x Quizlet</title>
+        <link rel="stylesheet" href="styles.css" />
+    </h:head>
+    <h:body styleClass="CreatorBimage"> <!-- https://www.freepik.com/free-vector/hand-painted-watercolor-pastel-sky-background_13223496.htm#page=1&query=background&position=3&from_view=keyword -->
+        <ui:include src="header.xhtml" />
+        <br/>
+        <h1>Create a Quiz</h1>
+        <br/>
+        <f:view>
+            <h:form>
+                <h:panelGrid columns="2">
+                <h:outputLabel id="lblTitle" value="Quiz Title:"></h:outputLabel>
+                <h:inputText id="txtTitle" required="true" 
+                             value="#{quizBackingBean.q.title}"
+                    requiredMessage="Title is required">
+                    <f:validateLength minimum="1" maximum="45"/>
+                </h:inputText>
+                <h:commandButton id="btnCreateQuiz" value="Create Quiz" action="#{quizBackingBean.AddQuiz}"/>
+                <!--immediate = true means skip validation and add action attribute to this button later-->
+                </h:panelGrid>
+                <h:outputLabel class="message" id="lblOutput" value=""/>
+            </h:form>
+            <br/>
+            <h:outputText value=" #{param['msg']}" />
+            <h:outputLabel value="#{quizBackingBean.message}"/>
+          
+            <h:form styleClass="editedForm">
+            <h2>Your Quizzes</h2>
+            <!-- create a datatable that will display a list of quizzes and include links to launch the quiz.-->
+                <h:panelGrid columns="2">
+                    <h:outputText styleClass="editedOutput" value="Title" />
+                    <h:outputText styleClass="editedOutput" value="Date Created" />
+                    <c:forEach var="quiz" items="#{quizBackingBean.getQuizzesByUserIdSess()}">
+
+                        <h:outputLink value="#{quizBackingBean.navigateToCreateQuestion(quiz.quiz_id)}" >
+                            <h:outputText value="#{quiz.title}" />
+                            <f:param name="quiz_id" value="#{quiz.quiz_id}" />
+
+                        </h:outputLink>
+
+                        <h:outputText value="#{quiz.date_created}"/>             
+
+                    </c:forEach>
+        
+                </h:panelGrid>
+           </h:form>
+        </f:view>
+    </h:body>
+</html>
+

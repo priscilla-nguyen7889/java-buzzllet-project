@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+      xmlns:c="http://xmlns.jcp.org/jsp/jstl/core">
+      <!-- https://coderanch.com/t/531208/java/Trimming-string-JSF -->
+    <h:head>
+        <title>Buzzlet - Buzzfeed x Quizlet</title>
+        <link rel="stylesheet" href="styles.css" />
+    </h:head>
+    <h:body>
+        
+        <h1>Welcome to Buzzlet!</h1>
+        <h:graphicImage library="images" name="quiz.jpg"></h:graphicImage> <!-- https://www.youtube.com/watch?v=IMPP7CD_Gt8, https://www.istockphoto.com/vector/quiz-time-flat-vector-lettering-gm1171765499-324758874 -->
+        <br/>
+        <h:outputLabel value="#{userBackingBean.message}"/>
+        <h:outputText value="#{param['msg']}" />
+        <h2>Login</h2>
+        <f:view>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel id="lblName" value="Name:"></h:outputLabel>
+                    <h:inputText id="txtName" required="true" 
+                                 value="#{userBackingBean.u.user_name}"
+                        requiredMessage="Name is required">
+                        <f:validateLength minimum="1" maximum="45"/>
+                    </h:inputText>
+                    <h:outputLabel id="lblPassword" value="Password:"></h:outputLabel>
+                    <h:inputSecret id="txtPassword" required="true"
+                        requiredMessage="Password is required"
+                        value="#{userBackingBean.u.password}">
+                        <f:validateLength minimum="1" maximum="45"/>
+                    </h:inputSecret>
+                    <h:commandButton id="btnSubmit" value="Log In" action="#{userBackingBean.validate()}"/>
+                    <!--immediate = true means skip validation and add action attribute to this button later-->
+                </h:panelGrid>
+                <h:outputLabel class="message" id="lblOutput" value=""/>
+            </h:form>
+            <br/>
+            <div>Don't have an account?</div>
+            <a href="Register.jsp"><h2>Register</h2></a>
+            
+            <h2>Take a Quiz</h2>
+            <!-- create a datatable that will display a list of quizzes and include links to launch the quiz-->
+            <h:panelGrid columns="3">
+                <h:outputText styleClass="editedOutput" value="Title" />
+                <h:outputText styleClass="editedOutput" value="Creator" />
+                <h:outputText styleClass="editedOutput" value="Date Created" />
+                <c:forEach var="quiz" items="#{quizBackingBean.getAllQuizzes()}">
+               
+                    <h:outputLink value="#{quizBackingBean.navigateToAnswerQuestion(quiz.quiz_id)}" >
+                           <h:outputText value="#{quiz.title}" />
+                           <f:param name="quiz_id" value="#{quiz.quiz_id}" />
+
+                   </h:outputLink>
+            
+                   <h:outputText value="#{userBackingBean.getUserNameByUserId(quiz.user_id)}"/>
+
+                   <h:outputText value="#{fn:substring(quiz.date_created, 0, 10)}"/> 
+               
+                </c:forEach>
+        
+            </h:panelGrid>
+        </f:view>
+        <br/>
+    </h:body>
+</html>
+
